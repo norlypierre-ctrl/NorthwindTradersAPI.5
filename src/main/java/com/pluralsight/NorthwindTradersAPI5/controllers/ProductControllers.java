@@ -16,11 +16,7 @@ public class ProductControllers {
     @Autowired
     public ProductControllers(IProductDAO productDAO) {
         this.productDAO = productDAO;
-
         products = new ArrayList<>();
-        products.add(new Product(1));
-        products.add(new Product(2));
-        products.add(new Product(3));
     }
 
     @RequestMapping(path = "/Product", method = RequestMethod.GET)
@@ -28,7 +24,7 @@ public class ProductControllers {
         return products;
     }
 
-    @RequestMapping(path = "/Product", method = RequestMethod.GET)
+    @RequestMapping(path = "/Product/{productID}", method = RequestMethod.GET)
     public Product getProducts(@PathVariable int productID) {
         for (Product product : products) {
             if (product.getProductID() == productID) {
@@ -43,7 +39,7 @@ public class ProductControllers {
         return productDAO.insert(product);
     }
 
-    @RequestMapping(path = "/Product/{id}", method = RequestMethod.PUT)
+    @RequestMapping(path = "/Product/{ProductID}", method = RequestMethod.PUT)
     public void updateProduct(@PathVariable int productID,
                               @RequestBody Product product) {
         productDAO.update(productID, product);

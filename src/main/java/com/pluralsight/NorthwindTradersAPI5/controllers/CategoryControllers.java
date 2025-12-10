@@ -17,11 +17,7 @@ public class CategoryControllers {
     @Autowired
     public CategoryControllers(ICategoryDAO categoryDAO) {
         this.categoryDAO = categoryDAO;
-
         categories = new ArrayList<>();
-        categories.add(new Category(1));
-        categories.add(new Category(2));
-        categories.add(new Category(3));
     }
 
     @RequestMapping(path = "/Category", method = RequestMethod.GET)
@@ -29,7 +25,7 @@ public class CategoryControllers {
         return categories;
     }
 
-    @RequestMapping(path = "/Category", method = RequestMethod.GET)
+    @RequestMapping(path = "/Category/{categoryID}", method = RequestMethod.GET)
     public Category getCategories(@PathVariable int categoryID) {
         for (Category category : categories) {
             if (category.getCategoryID() == categoryID) {
@@ -43,7 +39,8 @@ public class CategoryControllers {
     public Category insertCategory(@RequestBody Category category) {
         return categoryDAO.insert(category);
     }
-    @RequestMapping(path = "/Category/{id}", method = RequestMethod.PUT)
+
+    @RequestMapping(path = "/Category/{categoryID}", method = RequestMethod.PUT)
     public void updateCategory(@PathVariable int categoryID,
                                @RequestBody Category category) {
         categoryDAO.update(categoryID, category);
